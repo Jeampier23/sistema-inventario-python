@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Inventario</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Pantalla de Login -->
+        <div id="login-screen" class="screen active">
+            <div class="login-container">
+                <div class="login-header">
+                    <h1><i class="fas fa-laptop-house"></i> Sistema de Inventario</h1>
+                    <p>Gestión de equipos tecnológicos</p>
+                </div>
+                <form id="login-form" class="login-form">
+                    <div class="form-group">
+                        <label for="username">Usuario:</label>
+                        <input type="text" id="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Contraseña:</label>
+                        <input type="password" id="password" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Iniciar Sesión</button>
+                </form>
+                <div class="login-footer">
+                    <p>¿No tienes cuenta? <a href="#" id="show-register">Regístrate aquí</a></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pantalla de Registro -->
+        <div id="register-screen" class="screen">
+            <div class="login-container">
+                <div class="login-header">
+                    <h1><i class="fas fa-user-plus"></i> Crear Cuenta</h1>
+                    <p>Registro de nuevo usuario</p>
+                </div>
+                <form id="register-form" class="login-form">
+                    <div class="form-group">
+                        <label for="reg-name">Nombre:</label>
+                        <input type="text" id="reg-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-lastname">Apellido:</label>
+                        <input type="text" id="reg-lastname" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-email">Correo:</label>
+                        <input type="email" id="reg-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-username">Usuario:</label>
+                        <input type="text" id="reg-username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-phone">Teléfono:</label>
+                        <input type="tel" id="reg-phone">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-password">Contraseña:</label>
+                        <input type="password" id="reg-password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-confirm-password">Confirmar Contraseña:</label>
+                        <input type="password" id="reg-confirm-password" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Registrarse</button>
+                </form>
+                <div class="login-footer">
+                    <p>¿Ya tienes cuenta? <a href="#" id="show-login">Inicia sesión aquí</a></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pantalla Principal -->
+        <div id="main-screen" class="screen">
+            <header class="header">
+                <div class="header-left">
+                    <h1><i class="fas fa-laptop-house"></i> Sistema de Inventario</h1>
+                </div>
+                <div class="header-right">
+                    <span id="user-info">Bienvenido, <span id="username-display"></span></span>
+                    <button id="logout-btn" class="btn-secondary">Cerrar Sesión</button>
+                </div>
+            </header>
+
+            <main class="main-content">
+                <div class="sidebar">
+                    <div class="sidebar-menu">
+                        <button class="menu-item active" data-view="equipos">
+                            <i class="fas fa-laptop"></i> Equipos
+                        </button>
+                        <button class="menu-item" data-view="agregar">
+                            <i class="fas fa-plus-circle"></i> Agregar Equipo
+                        </button>
+                        <button class="menu-item" data-view="usuarios">
+                            <i class="fas fa-users"></i> Usuarios
+                        </button>
+                    </div>
+                </div>
+
+                <div class="content">
+                    <!-- Vista de Lista de Equipos -->
+                    <div id="equipos-view" class="view active">
+                        <div class="view-header">
+                            <h2>Gestión de Equipos</h2>
+                            <div class="view-actions">
+                                <div class="search-box">
+                                    <input type="text" id="search-input" placeholder="Buscar equipos...">
+                                    <i class="fas fa-search"></i>
+                                </div>
+                                <button id="refresh-btn" class="btn-icon" title="Actualizar">
+                                    <i class="fas fa-sync-alt"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="table-container">
+                            <table id="equipos-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Equipo</th>
+                                        <th>Marca</th>
+                                        <th>Modelo</th>
+                                        <th>Serial</th>
+                                        <th>Usuario</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="equipos-body">
+                                    <!-- Los equipos se cargarán aquí dinámicamente -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Vista de Agregar Equipo -->
+                    <div id="agregar-view" class="view">
+                        <div class="view-header">
+                            <h2>Agregar Nuevo Equipo</h2>
+                        </div>
+                        <form id="add-equipo-form" class="form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="equipo">Equipo:</label>
+                                    <input type="text" id="equipo" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="marca">Marca:</label>
+                                    <input type="text" id="marca" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="modelo">Modelo:</label>
+                                    <input type="text" id="modelo" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="sistema_operativo">Sistema Operativo:</label>
+                                    <input type="text" id="sistema_operativo" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="año">Año:</label>
+                                    <input type="number" id="año" min="2000" max="2030" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="serial">Serial:</label>
+                                    <input type="text" id="serial" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="numero_bien">Número de Bien:</label>
+                                    <input type="text" id="numero_bien" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="tipo_ram">Tipo de RAM:</label>
+                                    <input type="text" id="tipo_ram" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="ram">RAM (GB):</label>
+                                    <input type="number" id="ram" min="1" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="tipo_disco">Tipo de Disco:</label>
+                                    <input type="text" id="tipo_disco" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="almacenamiento">Almacenamiento (GB):</label>
+                                    <input type="number" id="almacenamiento" min="1" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="procesador">Procesador:</label>
+                                    <input type="text" id="procesador" required>
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn-primary">Guardar Equipo</button>
+                                <button type="reset" class="btn-secondary">Limpiar</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Vista de Usuarios -->
+                    <div id="usuarios-view" class="view">
+                        <div class="view-header">
+                            <h2>Gestión de Usuarios</h2>
+                        </div>
+                        <div class="table-container">
+                            <table id="usuarios-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Nombre</th>
+                                        <th>Apellido</th>
+                                        <th>Correo</th>
+                                        <th>Usuario</th>
+                                        <th>Teléfono</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="usuarios-body">
+                                    <!-- Los usuarios se cargarán aquí dinámicamente -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Modal para editar equipo -->
+        <div id="edit-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Editar Equipo</h3>
+                    <span class="close">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <form id="edit-equipo-form" class="form">
+                        <input type="hidden" id="edit-id">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="edit-equipo">Equipo:</label>
+                                <input type="text" id="edit-equipo" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="edit-marca">Marca:</label>
+                                <input type="text" id="edit-marca" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="edit-modelo">Modelo:</label>
+                                <input type="text" id="edit-modelo" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="edit-sistema_operativo">Sistema Operativo:</label>
+                                <input type="text" id="edit-sistema_operativo" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="edit-año">Año:</label>
+                                <input type="number" id="edit-año" min="2000" max="2030" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="edit-serial">Serial:</label>
+                                <input type="text" id="edit-serial" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="edit-numero_bien">Número de Bien:</label>
+                                <input type="text" id="edit-numero_bien" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="edit-tipo_ram">Tipo de RAM:</label>
+                                <input type="text" id="edit-tipo_ram" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="edit-ram">RAM (GB):</label>
+                                <input type="number" id="edit-ram" min="1" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="edit-tipo_disco">Tipo de Disco:</label>
+                                <input type="text" id="edit-tipo_disco" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="edit-almacenamiento">Almacenamiento (GB):</label>
+                                <input type="number" id="edit-almacenamiento" min="1" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="edit-procesador">Procesador:</label>
+                                <input type="text" id="edit-procesador" required>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary">Guardar Cambios</button>
+                            <button type="button" class="btn-secondary" id="cancel-edit">Cancelar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
